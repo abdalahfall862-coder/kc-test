@@ -209,3 +209,26 @@ export interface Promotion {
   createdAt: Date
   updatedAt: Date
 }
+
+export interface Prescription {
+  id: string
+  userId: string
+  type: PrescriptionType
+  pupillaryDistance?: number
+  notes?: string
+  createdAt: Date
+  updatedAt: Date
+  eyePrescriptions: EyePrescription[]
+}
+
+export interface EyePrescription {
+  id: string
+  sphere: number
+  cylinder?: number
+  axis?: number
+  addition?: number
+  pupillaryDistance?: number
+  side: EyeSide
+  prescriptionId: string
+  prescription: Prescription
+}

@@ -22,6 +22,7 @@ model User {
   orders        Order[]
   reviews       Review[]
   prescriptions Prescription[]
+  cartItems     CartItem[]
 
   @@map("users")
 }
@@ -98,6 +99,7 @@ model Product {
   images      ProductImage[]
   reviews     Review[]
   orderItems  OrderItem[]
+  cartItems   CartItem[]
 
   @@map("products")
 }
@@ -224,15 +226,15 @@ model OrderItem {
 }
 
 model Prescription {
-  id          String            @id @default(cuid())
-  userId      String
-  type        PrescriptionType
-  rightEye    EyePrescription
-  leftEye     EyePrescription
+  id               String            @id @default(cuid())
+  userId           String
+  type             PrescriptionType
   pupillaryDistance Float?
-  notes       String?
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  notes            String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  eyePrescriptions EyePrescription[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -246,9 +248,9 @@ model EyePrescription {
   axis             Int?
   addition         Float?
   pupillaryDistance Float?
+  side             EyeSide
   prescriptionId   String
   prescription     Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
-  side             EyeSide
 
   @@map("eye_prescriptions")
 }

@@ -8,9 +8,11 @@ const prescriptions = [
   {
     id: '1',
     type: 'GLASSES',
-    date: '2024-01-15',
-    rightEye: { sphere: -2.5, cylinder: -0.5, axis: 90 },
-    leftEye: { sphere: -2.25, cylinder: -0.75, axis: 85 },
+    createdAt: '2024-01-15',
+    eyePrescriptions: [
+      { sphere: -2.5, cylinder: -0.5, axis: 90, side: 'RIGHT' },
+      { sphere: -2.25, cylinder: -0.75, axis: 85, side: 'LEFT' },
+    ],
   },
 ]
 
@@ -43,27 +45,23 @@ export function PrescriptionsClient() {
                   {prescription.type === 'GLASSES' ? 'Ordonnance lunettes' : 'Ordonnance lentilles'}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {new Date(prescription.date).toLocaleDateString('fr-FR')}
+                  {new Date(prescription.createdAt).toLocaleDateString('fr-FR')}
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-6 text-sm">
-              <div>
-                <h4 className="font-medium mb-2">Œil droit</h4>
-                <p className="text-muted-foreground">
-                  Sphère: {prescription.rightEye.sphere}<br />
-                  Cylindre: {prescription.rightEye.cylinder}<br />
-                  Axe: {prescription.rightEye.axis}°
-                </p>
-              </div>
-              <div>
-                <h4 className="font-medium mb-2">Œil gauche</h4>
-                <p className="text-muted-foreground">
-                  Sphère: {prescription.leftEye.sphere}<br />
-                  Cylindre: {prescription.leftEye.cylinder}<br />
-                  Axe: {prescription.leftEye.axis}°
-                </p>
-              </div>
+              {prescription.eyePrescriptions.map(eye => (
+                <div key={eye.side}>
+                  <h4 className="font-medium mb-2">
+                    {eye.side === 'RIGHT' ? 'Œil droit' : 'Œil gauche'}
+                  </h4>
+                  <p className="text-muted-foreground">
+                    Sphère: {eye.sphere}<br />
+                    Cylindre: {eye.cylinder ?? '-'}<br />
+                    Axe: {eye.axis ?? '-'}°
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         ))}

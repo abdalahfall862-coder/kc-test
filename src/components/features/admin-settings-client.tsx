@@ -7,8 +7,8 @@ import { Input } from '@/components/ui/input'
 export function AdminSettingsClient() {
   const [isLoading, setIsLoading] = useState(false)
   const [settings, setSettings] = useState({
-    storeName: 'Lunetterie',
-    storeEmail: 'contact@lunetterie.com',
+    storeName: 'Fall et Frere',
+    storeEmail: 'contact@fall-et-frere.com',
     storePhone: '+33 1 23 45 67 89',
     storeAddress: '123 Rue de la Paix, 75002 Paris, France',
     currency: 'EUR',

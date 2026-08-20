@@ -5,7 +5,7 @@ const prisma = new PrismaClient()
 
 async function main() {
   // Create categories
-  const categories = await prisma.category.createMany({
+  await prisma.category.createMany({
     data: [
       { name: 'Lunettes de vue', slug: 'lunettes-de-vue', description: 'Lunettes de vue pour homme, femme et enfant' },
       { name: 'Lunettes de soleil', slug: 'lunettes-de-soleil', description: 'Lunettes de soleil tendance et protectrices' },
@@ -16,7 +16,7 @@ async function main() {
   })
 
   // Create brands
-  const brands = await prisma.brand.createMany({
+  await prisma.brand.createMany({
     data: [
       { name: 'Ray-Ban', slug: 'ray-ban' },
       { name: 'Oakley', slug: 'oakley' },

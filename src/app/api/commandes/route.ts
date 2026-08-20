@@ -4,13 +4,13 @@ import { auth } from '@/lib/auth/options'
 import Stripe from 'stripe'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-12-18.acacia',
+  apiVersion: '2025-02-24.acacia',
 })
 
 export async function POST(request: Request) {
   try {
     const session = await auth()
-    if (!session) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -25,12 +25,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid address' }, { status: 400 })
     }
 
-    const productIds = items.map((item: any) => item.productId)
+    const productIds = items.map((item: { productId: string; quantity: number }) => item.productId)
     const products = await db.product.findMany({
       where: { id: { in: productIds } },
     })
 
-    const subtotal = items.reduce((sum: number, item: any) => {
+    const subtotal = items.reduce((sum: number, item: { productId: string; quantity: number }) => {
       const product = products.find(p => p.id === item.productId)!
       return sum + product.price * item.quantity
     }, 0)
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
         shippingCost,
         total,
         items: {
-          create: items.map((item: any) => {
+          create: items.map((item: { productId: string; quantity: number }) => {
             const product = products.find(p => p.id === item.productId)!
             return {
               productId: item.productId,
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
       mode: 'payment',
       success_url: `${process.env.NEXTAUTH_URL}/commande/confirmation?orderId=${order.id}`,
       cancel_url: `${process.env.NEXTAUTH_URL}/panier`,
-      line_items: items.map((item: any) => {
+      line_items: items.map((item: { productId: string; quantity: number }) => {
         const product = products.find(p => p.id === item.productId)!
         return {
           price_data: {

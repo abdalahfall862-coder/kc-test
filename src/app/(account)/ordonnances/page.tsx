@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 
 const prescriptions = [
   {
@@ -16,19 +14,15 @@ const prescriptions = [
   },
 ]
 
-export function PrescriptionsClient() {
-  const [isLoading, setIsLoading] = useState(false)
-  const [formData, setFormData] = useState({
-    type: 'GLASSES',
-    rightSphere: '',
-    rightCylinder: '',
-    rightAxis: '',
-    leftSphere: '',
-    leftCylinder: '',
-    leftAxis: '',
-    pupillaryDistance: '',
-    notes: '',
-  })
+export default function PrescriptionsPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <PrescriptionsClient />
+    </div>
+  )
+}
+
+function PrescriptionsClient() {
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -66,14 +60,6 @@ export function PrescriptionsClient() {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-export function PrescriptionsPage() {
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <PrescriptionsClient />
     </div>
   )
 }

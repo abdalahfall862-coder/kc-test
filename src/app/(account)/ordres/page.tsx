@@ -1,7 +1,5 @@
 'use client'
 
-import { useState } from 'react'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 
 const orders = [
@@ -38,9 +36,15 @@ const statusLabels: Record<string, { label: string; variant: 'default' | 'second
   REFUNDED: { label: 'Remboursée', variant: 'destructive' },
 }
 
-export function OrdersClient() {
-  const [isLoading, setIsLoading] = useState(false)
+export default function OrdersPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <OrdersClient />
+    </div>
+  )
+}
 
+function OrdersClient() {
   return (
     <div className="max-w-4xl mx-auto">
       <h1 className="text-2xl font-bold mb-8">Mes commandes</h1>
@@ -71,14 +75,6 @@ export function OrdersClient() {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-export function OrdersPage() {
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <OrdersClient />
     </div>
   )
 }

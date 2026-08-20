@@ -11,7 +11,6 @@ export function Button({
   className,
   variant = 'default',
   size = 'default',
-  asChild = false,
   children,
   ...props
 }: ButtonProps) {
@@ -47,7 +46,7 @@ export function LinkButton({
   className,
   children,
   ...props
-}: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   return (
     <Link href={href} className={className} {...props}>
       {children}

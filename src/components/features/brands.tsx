@@ -14,22 +14,25 @@ const brands = [
 
 export function Brands() {
   return (
-    <section className="py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">Nos marques</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+    <section className="py-16 lg:py-20 bg-muted/30">
+      <div className="container mx-auto px-5 lg:px-8">
+        <div className="text-center mb-12">
+          <p className="text-gold text-[11px] font-semibold tracking-[0.35em] uppercase mb-2.5">Partenaires</p>
+          <h2 className="text-3xl md:text-4xl font-light tracking-tight">Nos Maisons</h2>
+        </div>
+        <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {brands.map(brand => (
             <Link
               key={brand.slug}
               href={`/boutique?brand=${brand.slug}`}
-              className="flex items-center justify-center p-6 bg-muted/50 rounded-lg hover:bg-muted transition-colors"
+              className="flex items-center justify-center p-6 sm:p-7 bg-background border border-transparent hover:border-gold/25 hover:shadow-md transition-all duration-300 ease-out group"
             >
               <Image
                 src={brand.logo}
                 alt={brand.name}
-                width={120}
-                height={60}
-                className="max-h-12 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
+                width={100}
+                height={50}
+                className="max-h-8 sm:max-h-9 w-auto object-contain opacity-30 grayscale group-hover:opacity-90 group-hover:grayscale-0 transition-all duration-400 ease-out"
               />
             </Link>
           ))}

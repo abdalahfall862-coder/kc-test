@@ -1,7 +1,22 @@
-import NextAuth from 'next-auth'
+import NextAuth, { type DefaultSession } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import { db } from '@/lib/db'
 import { compare } from 'bcrypt'
+
+declare module 'next-auth' {
+  interface Session {
+    user: {
+      id: string
+      role: string
+    } & DefaultSession['user']
+  }
+}
+
+declare module 'next-auth/jwt' {
+  interface JWT {
+    role?: string
+  }
+}
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -42,19 +57,20 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     jwt: ({ token, user }) => {
       if (user) {
-        token.role = (user as any).role
+        token.role = (user as { role?: string }).role
       }
       return token
     },
     session: ({ session, token }) => {
       if (session.user) {
-        ;(session.user as any).role = token.role
+        session.user.id = token.sub!
+        session.user.role = token.role as string
       }
       return session
     },
   },
   pages: {
-    signIn: '/compte/connexion',
+    signIn: '/connexion',
   },
   session: {
     strategy: 'jwt',

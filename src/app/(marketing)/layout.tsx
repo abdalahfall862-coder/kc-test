@@ -3,7 +3,7 @@ import { Header } from '@/components/layouts/header'
 import { Footer } from '@/components/layouts/footer'
 import { Loading } from '@/components/ui/loading'
 
-export default function RootLayout({
+export default function MarketingLayout({
   children,
 }: {
   children: React.ReactNode

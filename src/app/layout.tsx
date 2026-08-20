@@ -1,25 +1,24 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { MarketingLayout } from '@/app/(marketing)/layout'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: {
-    default: 'Lunetterie - Optique en ligne',
-    template: '%s | Lunetterie'
+    default: 'Fall et Frere - Optique de Luxe',
+    template: '%s | Fall et Frere'
   },
-  description: 'Découvrez notre collection de lunettes de vue et de soleil. Qualité premium, style unique.',
-  keywords: ['lunettes', 'optique', 'vue', 'soleil', 'montures', 'verres'],
-  authors: [{ name: 'Lunetterie' }],
+  description: 'Fall et Frere - Maison d\'optique de luxe depuis 1987. Lunettes de vue et de soleil des plus grandes maisons internationales.',
+  keywords: ['lunettes', 'optique', 'luxury', 'vue', 'soleil', 'montures', 'verres', 'ray-ban', 'gucci', 'dior'],
+  authors: [{ name: 'Fall et Frere' }],
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://lunetterie.com',
-    title: 'Lunetterie - Optique en ligne',
-    description: 'Découvrez notre collection de lunettes de vue et de soleil.',
-    siteName: 'Lunetterie',
+    url: 'https://fall-et-frere.com',
+    title: 'Fall et Frere - Optique de Luxe',
+    description: 'Maison d\'optique de luxe. Lunettes de vue et de soleil des plus grandes maisons.',
+    siteName: 'Fall et Frere',
   },
   robots: {
     index: true,
@@ -40,11 +39,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning className={inter.variable}>
       <body className={inter.className}>
-        <MarketingLayout>
-          {children}
-        </MarketingLayout>
+        {children}
       </body>
     </html>
   )

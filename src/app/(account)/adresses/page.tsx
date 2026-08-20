@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 const addresses = [
@@ -22,9 +21,15 @@ const addresses = [
   },
 ]
 
-export function AddressesClient() {
-  const [isLoading, setIsLoading] = useState(false)
+export default function AddressesPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <AddressesClient />
+    </div>
+  )
+}
 
+function AddressesClient() {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-8">
@@ -63,14 +68,6 @@ export function AddressesClient() {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-export function AddressesPage() {
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <AddressesClient />
     </div>
   )
 }

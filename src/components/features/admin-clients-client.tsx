@@ -35,8 +35,12 @@ export function AdminClientsClient() {
   const fetchUsers = useCallback(() => {
     const params = search ? `?search=${encodeURIComponent(search)}` : ''
     fetch(`/api/admin/users${params}`)
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(`Erreur ${r.status}`)
+        return r.json()
+      })
       .then(setUsers)
+      .catch(() => setUsers([]))
       .finally(() => setLoading(false))
   }, [search])
 
@@ -152,7 +156,7 @@ export function AdminClientsClient() {
                     <td className="px-5 py-3.5 text-right">
                       <button
                         onClick={() => handleDelete(user)}
-                        disabled={processingId === user.id || user.email === 'abdalahfall862@gmail.com'}
+                        disabled={processingId === user.id || user.role === 'ADMIN'}
                         className="p-1.5 rounded-lg hover:bg-red-50 transition-colors text-muted-foreground hover:text-red-600 disabled:opacity-30 disabled:cursor-not-allowed"
                         title="Supprimer"
                       >

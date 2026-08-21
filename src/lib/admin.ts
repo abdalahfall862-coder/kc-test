@@ -1,15 +1,19 @@
 import { auth } from '@/lib/auth/options'
 
-const ADMIN_EMAIL = 'abdalahfall862@gmail.com'
-
 export async function requireAdmin() {
-  const session = await auth()
+  let session
+  try {
+    session = await auth()
+  } catch (e) {
+    console.error('Auth error:', e)
+    return { error: 'Erreur d\'authentification', status: 401 } as const
+  }
 
   if (!session?.user) {
     return { error: 'Non authentifie', status: 401 } as const
   }
 
-  if (session.user.role !== 'ADMIN' && session.user.email !== ADMIN_EMAIL) {
+  if (session.user.role !== 'ADMIN') {
     return { error: 'Acces interdit', status: 403 } as const
   }
 

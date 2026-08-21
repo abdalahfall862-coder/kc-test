@@ -48,8 +48,12 @@ export function AdminProductsClient() {
   const fetchProducts = useCallback(() => {
     const params = search ? `?search=${encodeURIComponent(search)}` : ''
     fetch(`/api/admin/products${params}`)
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(`Erreur ${r.status}`)
+        return r.json()
+      })
       .then(setProducts)
+      .catch(() => setProducts([]))
       .finally(() => setLoading(false))
   }, [search])
 
@@ -57,12 +61,12 @@ export function AdminProductsClient() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/api/admin/categories').then(r => r.json()),
-      fetch('/api/admin/brands').then(r => r.json()),
+      fetch('/api/admin/categories').then(r => r.ok ? r.json() : []),
+      fetch('/api/admin/brands').then(r => r.ok ? r.json() : []),
     ]).then(([cats, brs]) => {
       setCategories(cats)
       setBrands(brs)
-    })
+    }).catch(() => {})
   }, [])
 
   const openAdd = () => {

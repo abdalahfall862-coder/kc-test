@@ -45,8 +45,12 @@ export function AdminDashboard() {
 
   useEffect(() => {
     fetch('/api/admin/stats')
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(`Erreur ${r.status}`)
+        return r.json()
+      })
       .then(setStats)
+      .catch(() => setStats(null))
       .finally(() => setLoading(false))
   }, [])
 

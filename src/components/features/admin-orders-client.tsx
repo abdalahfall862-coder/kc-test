@@ -49,8 +49,12 @@ export function AdminOrdersClient() {
     if (statusFilter) params.set('status', statusFilter)
     const qs = params.toString()
     fetch(`/api/admin/orders${qs ? `?${qs}` : ''}`)
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(`Erreur ${r.status}`)
+        return r.json()
+      })
       .then(setOrders)
+      .catch(() => setOrders([]))
       .finally(() => setLoading(false))
   }, [search, statusFilter])
 

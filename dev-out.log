@@ -17,3 +17,20 @@ See more: https://nextjs.org/docs/app/guides/local-development
 
   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
 
+○ Compiling /boutique ...
+ GET /api/auth/providers 200 in 79s (next.js: 74s, application-code: 5.2s)
+ GET /api/auth/csrf 200 in 350ms (next.js: 276ms, application-code: 74ms)
+ POST /api/auth/callback/credentials? 200 in 9.2s (next.js: 75ms, application-code: 9.2s)
+✓ Finished writing to filesystem cache in 31.3s
+✓ Finished writing to filesystem cache in 13.6s
+ GET / 200 in 6.0min (next.js: 5.6min, application-code: 25.5s)
+ GET /boutique?category=lunettes-de-vue 200 in 6.0min (next.js: 5.8min, application-code: 14.3s)
+ GET /boutique 200 in 6.0min (next.js: 5.8min, application-code: 14.1s)
+ GET /boutique?category=lunettes-de-soleil 200 in 6.0min (next.js: 5.8min, application-code: 13.6s)
+ GET /boutique 200 in 4.6min (next.js: 4.3min, application-code: 16.8s)
+ GET /connexion 200 in 5.3min (next.js: 4.7min, application-code: 36.0s)
+✓ Finished writing to filesystem cache in 33.0s
+  Reload env: .env
+ GET /connexion 200 in 6.4s (next.js: 2.6s, application-code: 3.8s)
+
+C:\Users\UNCHK\OneDrive\Desktop\test kilo code\web>

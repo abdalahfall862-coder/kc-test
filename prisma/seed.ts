@@ -30,8 +30,10 @@ async function main() {
 
   // Create admin user
   const hashedPassword = await hash('admin123', 10)
-  await prisma.user.create({
-    data: {
+  await prisma.user.upsert({
+    where: { email: 'admin@lunetterie.com' },
+    update: {},
+    create: {
       email: 'admin@lunetterie.com',
       name: 'Admin',
       password: hashedPassword,

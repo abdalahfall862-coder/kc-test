@@ -46,16 +46,17 @@ export async function DELETE(
   const { id } = await params
 
   try {
-    const adminResult = await requireAdmin()
-    if ('error' in adminResult) {
-      return NextResponse.json({ error: adminResult.error }, { status: adminResult.status })
+    const targetUser = await db.user.findUnique({ where: { id }, select: { id: true, role: true } })
+    if (!targetUser) {
+      return NextResponse.json({ error: 'Utilisateur non trouve' }, { status: 404 })
     }
 
-    if (adminResult.user.email === 'abdalahfall862@gmail.com') {
-      const targetUser = await db.user.findUnique({ where: { id }, select: { email: true } })
-      if (targetUser?.email === 'abdalahfall862@gmail.com') {
-        return NextResponse.json({ error: 'Impossible de supprimer le super administrateur' }, { status: 403 })
-      }
+    if (targetUser.id === admin.user.id) {
+      return NextResponse.json({ error: 'Impossible de supprimer votre propre compte' }, { status: 403 })
+    }
+
+    if (targetUser.role === 'ADMIN') {
+      return NextResponse.json({ error: 'Impossible de supprimer un administrateur' }, { status: 403 })
     }
 
     await db.user.delete({ where: { id } })
